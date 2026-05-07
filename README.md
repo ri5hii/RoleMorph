@@ -18,6 +18,9 @@ The platform combines:
 - topology-aware monitoring
 - AI-assisted operational guidance
 - dynamic cognitive load reduction
+- metadata-driven interface generation
+- reusable operational templates
+- low-code configuration
 
 The result is a next-generation industrial UX platform that behaves less like a traditional SCADA dashboard and more like an intelligent operational command center.
 
@@ -68,6 +71,8 @@ The platform:
 - adapts interface complexity by user role
 - prioritizes operationally relevant information
 - explains incidents using AI-assisted summaries
+- generates consistent operational HMIs from metadata and reusable templates
+- enables low-code configuration to reduce engineering effort
 
 ---
 
@@ -162,6 +167,12 @@ AI-generated:
 - action recommendations
 - contextual explanations
 
+MVP also includes AI-assisted configuration support (deterministic suggestions/templates) to help users:
+
+- define alarm relationships
+- tune thresholds/severity logic
+- align role views with operational responsibilities
+
 ---
 
 ## 5.5 Adaptive UX Engine
@@ -172,6 +183,65 @@ Interface reorganizes itself during incidents:
 - irrelevant data collapses
 - affected systems highlighted
 - operational focus shifts dynamically
+
+---
+
+## 5.6 Auto-Generated HMI Screens (Metadata-Driven)
+
+Instead of hardcoding HMIs, RoleMorph generates panels and workflows from:
+
+- device metadata
+- telemetry schemas
+- topology relationships
+- role definitions
+
+This reduces engineering effort and keeps interfaces consistent.
+
+From a single system definition, the UI can auto-generate:
+
+- widgets
+- topology views
+- telemetry panels
+- alarm states
+- operational controls
+
+---
+
+## 5.7 Signal Templates & Reusable Operational Libraries
+
+Reusable templates for common assets (pump, cooling loop, motors, pressure systems) define:
+
+- telemetry mappings
+- alarm rules
+- severity logic
+- recommended visualizations
+- operational states
+
+This enables:
+
+- standardization
+- rapid deployment
+- scalable interface engineering
+
+---
+
+## 5.8 Low-Code / No-Code Operational Configuration
+
+A minimal configuration layer allows editing telemetry mappings, alarm relationships, and role views without modifying source code.
+
+MVP target: configuration changes should be possible via an in-app config UI (not a rebuild).
+
+---
+
+## 5.9 Modern Adaptive UX Principles
+
+The interface is designed to feel:
+
+- calm during normal operation
+- focused during incidents
+- adaptive under stress
+
+It prioritizes progressive disclosure and operational clarity over dashboard clutter.
 
 ---
 
@@ -300,6 +370,8 @@ This project focuses on:
 - React islands
 - Tailwind CSS
 - TypeScript
+- Framer Motion
+- Apache ECharts
 - React Flow
 
 ---
@@ -334,6 +406,7 @@ Role Adaptation Engine
 WebSocket Stream
         ↓
 Astro Frontend
+```
 
 ---
 
@@ -341,14 +414,15 @@ Astro Frontend
 
 Goal: deliver a highly demonstrable Incident OS prototype where an alarm flood collapses into an incident with topology impact, role-adaptive UI, and actionable guidance.
 
-## Day 1 — Foundations + Message Contracts
+## Day 1 — Foundations + Message Contracts + Metadata
 - Repo layout: `frontend/` (Astro + React + Tailwind + TypeScript) and `backend/` (FastAPI).
 - Define WebSocket message schema (v0): telemetry, alarms, incidents, topology snapshot/deltas.
+- Define metadata format (e.g., `plant.json`) + shared types.
 - Implement backend skeleton with WS endpoint and heartbeat.
 
-## Day 2 — Simulator → Alarms
-- Telemetry simulator for the “Cooling Loop” scenario (pump temp, coolant pressure, valve stability, downstream temperature).
-- Alarm engine to convert telemetry into raw alarms (threshold + hysteresis).
+## Day 2 — Metadata-Driven Simulator → Alarms
+- Telemetry simulator for the “Cooling Loop” scenario driven by metadata.
+- Alarm rules sourced from templates (threshold + hysteresis).
 - Stream telemetry + alarms over WebSockets.
 
 ## Day 3 — Incident Correlation (MVP)
@@ -360,6 +434,7 @@ Goal: deliver a highly demonstrable Incident OS prototype where an alarm flood c
 - Astro pages + React islands: incident list and incident detail.
 - Incident timeline visualization.
 - Telemetry charts (ECharts) for key tags.
+- Auto-generated HMI panels from templates (minimum: Pump + Cooling Loop).
 
 ## Day 5 — Topology View + Affected Highlighting
 - Topology graph (React Flow): components + relationships.
@@ -371,8 +446,9 @@ Goal: deliver a highly demonstrable Incident OS prototype where an alarm flood c
 - Role panels with different information density and “next actions”.
 - Adaptive UX behaviors during incident (expand critical panels, collapse irrelevant).
 
-## Day 7 — Guidance + Demo Hardening
+## Day 7 — Guidance + Low-Code Config + Demo Hardening
 - AI-assisted guidance v1: deterministic incident summary template + root-cause candidates + recommended actions.
+- Minimal low-code config UI for metadata/mappings/layout presets.
 - Scripted demo flow: initial healthy → fault injection → alarm explosion → incident collapse → role switch.
 - Polish, runbook, and final QA pass.
 
@@ -381,4 +457,3 @@ Goal: deliver a highly demonstrable Incident OS prototype where an alarm flood c
 - No authentication/RBAC (role switch is a demo control).
 - No production-grade ML; correlation is rules + heuristics.
 - No required database persistence (in-memory is acceptable for demo).
-```
