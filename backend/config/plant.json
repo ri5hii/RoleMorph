@@ -1,0 +1,26 @@
+{
+  "plantId": "demo_plant",
+  "roles": ["operator", "maintenance", "supervisor", "reliability_engineer"],
+  "scenario": {
+    "id": "cooling_loop_incident_17",
+    "tickSeconds": 0.5,
+    "deterministicSeed": 17
+  },
+  "topology": {
+    "nodes": [
+      { "id": "pump_7", "type": "pump", "label": "Pump 7", "templateId": "pump_v1" },
+      { "id": "cooling_loop_b", "type": "cooling_loop", "label": "Cooling Loop B", "templateId": "cooling_loop_v1" },
+      { "id": "packaging_line_2", "type": "line", "label": "Packaging Line 2", "templateId": "line_v1" }
+    ],
+    "edges": [
+      { "from": "pump_7", "to": "cooling_loop_b", "relation": "feeds" },
+      { "from": "cooling_loop_b", "to": "packaging_line_2", "relation": "cools" }
+    ]
+  },
+  "signals": [
+    { "deviceId": "pump_7", "key": "temperature", "unit": "C"},
+    { "deviceId": "pump_7", "key": "pressure", "unit": "psi"},
+    { "deviceId": "cooling_loop_b", "key": "coolant_flow", "unit": "lpm"},
+    { "deviceId": "packaging_line_2", "key": "downstream_temp", "unit": "C"}
+  ]
+}
