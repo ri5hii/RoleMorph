@@ -19,7 +19,7 @@ class TopologyNode(BaseModel):
     id: str
     type: NodeType = "unknown"
     label: str
-    template_id: str | None = Field()
+    template_id: str | None = Field(default=None, alias="templateId")
 
     model_config = ConfigDict(extra="forbid")
 
