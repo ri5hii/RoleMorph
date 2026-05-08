@@ -415,44 +415,52 @@ Astro Frontend
 Goal: deliver a highly demonstrable Incident OS prototype where an alarm flood collapses into an incident with topology impact, role-adaptive UI, and actionable guidance.
 
 ## Day 1 — Foundations + Message Contracts + Metadata
+
 - Repo layout: `frontend/` (Astro + React + Tailwind + TypeScript) and `backend/` (FastAPI).
 - Define WebSocket message schema (v0): telemetry, alarms, incidents, topology snapshot/deltas.
 - Define metadata format (e.g., `plant.json`) + shared types.
 - Implement backend skeleton with WS endpoint and heartbeat.
 
 ## Day 2 — Metadata-Driven Simulator → Alarms
+
 - Telemetry simulator for the “Cooling Loop” scenario driven by metadata.
 - Alarm rules sourced from templates (threshold + hysteresis).
 - Stream telemetry + alarms over WebSockets.
 
 ## Day 3 — Incident Correlation (MVP)
+
 - Incident correlation engine: cluster alarms into a single incident using time window + component/topology proximity + alarm types.
 - Severity scoring (simple rules) and incident timeline events.
 - Stream incidents and timeline updates.
 
 ## Day 4 — UI: Incident-Centric Shell
+
 - Astro pages + React islands: incident list and incident detail.
 - Incident timeline visualization.
 - Telemetry charts (ECharts) for key tags.
 - Auto-generated HMI panels from templates (minimum: Pump + Cooling Loop).
 
 ## Day 5 — Topology View + Affected Highlighting
+
 - Topology graph (React Flow): components + relationships.
 - Highlight affected nodes/edges per incident; show cascading path.
 - Link incident detail ↔ topology focus.
 
 ## Day 6 — Role-Adaptive Interface
+
 - Role switch (Operator, Maintenance, Supervisor, Reliability).
 - Role panels with different information density and “next actions”.
 - Adaptive UX behaviors during incident (expand critical panels, collapse irrelevant).
 
 ## Day 7 — Guidance + Low-Code Config + Demo Hardening
+
 - AI-assisted guidance v1: deterministic incident summary template + root-cause candidates + recommended actions.
 - Minimal low-code config UI for metadata/mappings/layout presets.
 - Scripted demo flow: initial healthy → fault injection → alarm explosion → incident collapse → role switch.
 - Polish, runbook, and final QA pass.
 
 ## Explicit Non-Goals for the 7-Day Sprint
+
 - No real SCADA/PLC integrations (simulation only).
 - No authentication/RBAC (role switch is a demo control).
 - No production-grade ML; correlation is rules + heuristics.
